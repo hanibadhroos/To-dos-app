@@ -1,0 +1,193 @@
+.header ul{
+    list-style-type: none;
+}
+
+.header ul li{
+    margin: 9px;
+}
+.header ul li a{
+    background-color: black;
+    color: 'white';
+    margin: 9px;
+    text-decoration: none;
+    padding: 7px;
+    border-radius: 8px;
+}
+
+.header{
+    width: 100%;
+    background-color: teal;
+    position: absolute;
+    height: 50px;
+    
+    
+}
+
+.todo-list{
+    margin-top: 65px;
+    padding: 9px;
+}
+.todo-list li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0000ff63;
+    border: 2px solid;
+    padding-left: 10px;
+    border-radius: 8px;
+    margin-top: 9px;
+}
+
+
+.update-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #DDD;
+    width: 600px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+.main-actions-btns{
+    padding: 9px;
+    display: flex;
+    width: 100px;
+    justify-content: space-evenly;
+    padding:9px
+}
+
+.completed{
+    border-radius: 50%;
+    background-color: green;
+    color: white;
+}
+
+.un-completed{
+    border-radius: 50%;
+    background-color: white;
+    color: green;
+}
+
+
+
+.delete-modal{
+    background: #00000063;
+    height: 100vh;
+    z-index: 9999;
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.delete-modal .delete-modal-container
+{
+    background: white;
+    border: 2px solid;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.delete-btn, .edit-btn, .complete-btn{
+    background-color: #00000000;
+
+}
+
+
+
+.edit-modal{
+    display:flex;
+    background: #0000005c;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    left: 0;
+}
+
+.edit-modal-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 9px;
+    background: teal;
+    border: 2px solid;
+    border-radius: 8px;
+    width: 400px;
+}
+
+.edit-modal-container label{
+    color: white;
+}
+.edit-modal-container input, textarea{
+    width: 100%;
+    margin: 9px;
+}
+
+.editActions button{
+    margin: 8px;
+}
+
+.save-btn{
+    background-color: green;
+
+}
+
+.back-btn{
+    background-color: gray;
+}
+
+.adding-modal{
+    background-color: #00000075;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.adding-modal .container{
+    background-color: rgb(165, 157, 157);
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width:400px;
+    border:2px solid;
+    border-radius: 7px;
+
+}
+
+.adding-modal .container input, textarea{
+    width: 95%;
+    margin: auto;
+}
+
+.adding-modal .adding-actions {
+    margin: 8px;
+}
+.adding-actions button:first-child{
+    background-color: rgba(0, 0, 255, 0.37);
+}
+
+.adding-actions button:nth-child(2){
+    background-color: gray;
+    color: white;
+    margin:8px;
+}
+
+.main-add-btn{
+    position: absolute;
+    top: 55px;
+    left: 4px;
+    background-color: blue;
+}
