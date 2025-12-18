@@ -1,10 +1,14 @@
 import React, { useContext } from "react";
 import { TodosContext } from "./Contexts/TodosContext";
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import { ToastContext } from "./Contexts/ToastContext";
+import TodoTitle from "./TodoTitle";
 
 export default function UnfinishedTodos(){
     
     const {todos, setTodos} = useContext(TodosContext);
+
+    const {showHideToast} = useContext(ToastContext)
 
     const unCompletedTodos = todos.filter((todo)=>{
         return todo.isCompleted == false;
@@ -13,8 +17,8 @@ export default function UnfinishedTodos(){
     const unCompletedTodosList = unCompletedTodos.map((todo)=>{
         if(todo.isCompleted == false){
             return (
-                <li key={todo.id} style={{textDecoration: 'line-through', opacity: 0.7}}>
-                    <b style={{margin:'8px'}}>{todo.title}</b>
+                <li className="unfinished-todo" key={todo.id} style={{textDecoration: todo.isCompleted? 'line-through' : '', opacity: 0.7}}>
+                    <TodoTitle title={todo.title}/>
 
                     <CheckCircleOutlineIcon className={todo.isCompleted? 'completed' : 'un-completed'} onClick={()=>{handelCheck(todo.id)}}/>
 
@@ -38,6 +42,8 @@ export default function UnfinishedTodos(){
         });
 
         setTodos(updatedTodos); 
+        showHideToast('تم اضافتها للمهام المنجزة بنجاح')
+
     }
     return(
         <div className="finished-todos">

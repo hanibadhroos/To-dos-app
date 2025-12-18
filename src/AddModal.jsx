@@ -11,7 +11,7 @@ export default function AddModal({open, onConfirm, onBack, todoToAdd, setNewTodo
                     <label htmlFor="des">Description:</label>
                     <textarea id="des" value={todoToAdd.des} onChange={(e)=>{setNewTodo({...todoToAdd, title: todoToAdd.title, des: e.target.value, isCompleted: todoToAdd.isCompleted})}}></textarea>
                     <div className="adding-actions">
-                        <button onClick={onConfirm}>Add</button>
+                        <button onClick={onConfirm} disabled={todoToAdd.title == ""? true : false} className={todoToAdd.title? '' : 'disabled'}>Add</button>
                         <button onClick={onBack}>Back</button>
                     </div>
                 </div>

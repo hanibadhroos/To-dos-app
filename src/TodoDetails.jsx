@@ -7,18 +7,15 @@ export default function TodoDetails(){
 
     const {todoId} = useParams();
 
-    const allTodos = useContext(TodosContext);
+    const {todos, dispatch} = useContext(TodosContext);
 
-    const todo = allTodos.find((t)=>{
+    const todo = todos.find((t)=>{
         return t.id == todoId;
     });
-
     return(
         <Container maxWidth='sm' >
-            <b>Hani</b>
             <h3>{todo.title}</h3>
             <p>{todo.description}</p>
-
         </Container>
     )
 }

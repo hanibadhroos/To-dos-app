@@ -1,21 +1,26 @@
-import React, { useState } from 'react'
+import React, { useState, useReducer } from 'react'
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import { Container } from '@mui/material';
 import TodoTitle from './TodoTitle';
 import TodoDescription from './TodoDescription';
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { TodosContext } from './Contexts/TodosContext';
 import { Link } from 'react-router-dom';
 import DeleteModal from './DeleteModal';
 import EditModal from './EditModal';
 import AddModal from './AddModal';
+import { ToastContext } from './Contexts/ToastContext';
+import TodosReducer from './Reducers/TodosReducer';
+import SnackBar from './mui/SnackBar';
 
 
 export default function AllTodos(){
 
-    const {todos, setTodos} = useContext(TodosContext);
+    // const {todos2, setTodos} = useContext(TodosContext);
+
+    const {showHideToast} = useContext(ToastContext)
 
     const [openDeleteModal, setOpenDeleteModal] = useState(false);
     
@@ -23,59 +28,61 @@ export default function AllTodos(){
 
     const [openAddModal, setOpenAddModal] = useState(false);
     
+
     const [newTodo, setNewTodo] = useState({id:'', title: '', description: ''});
 
     const [todoToDelete, setTodoToDelete] = useState(null); 
 
     const [todoToEdit, setTodoToEdit] = useState(null);
 
+    // const [todos, dispatch] = useReducer(TodosReducer, []);
+    const {todos, dispatch} = useContext(TodosContext);
 
+    useEffect(()=>{
+        dispatch({type: 'loaded'})
+    }, [])
 
-    const todosList = todos.map((todo)=>{
-        return(
-            <li key={todo.id} >
-                <Link style={{color:'black'}} to={`/to-dos/${todo.id}`}>
-                    <div style={{textAlign:'left'}}>
-                        {/* <b>Todo 1</b>
-                        <p>Todo 1 description</p>  */}
-                        <TodoTitle title={todo.title} isCompleted={todo.isCompleted}/>
-                        <TodoDescription des={todo.description} />
+    var todosList = ''
+    if(todos){
+        todosList = todos.map((todo)=>{
+
+            return(
+                <li key={todo.id} >
+                    <Link style={{color:'black'}} to={`/to-dos/${todo.id}`}>
+                        <div style={{textAlign:'left'}}>
+                            {/* <b>Todo 1</b>
+                            <p>Todo 1 description</p>  */}
+                            <TodoTitle title={todo.title} isCompleted={todo.isCompleted}/>
+                            <TodoDescription des={todo.description} />
+                        </div>
+    
+                    </Link>
+    
+                    <div className='main-actions-btns'>
+                        <DeleteIcon  onClick={()=>{deleteTodo(todo.id)}}/>
+                        <EditIcon onClick={()=>{todoEdit(todo)}}/>
+                        <CheckCircleOutlineIcon  onClick={()=>{handelCheck(todo.id)}} className={todo.isCompleted? 'completed' : 'un-completed'} />
                     </div>
-
-                </Link>
-
-                <div className='main-actions-btns'>
-                    <DeleteIcon  onClick={()=>{deleteTodo(todo.id)}}/>
-                    <EditIcon onClick={()=>{todoEdit(todo)}}/>
-                    <CheckCircleOutlineIcon  onClick={()=>{handelCheck(todo.id)}} className={todo.isCompleted? 'completed' : 'un-completed'} />
-                </div>
-            </li>
-        )
+                </li>
+            )
     })
+    }
+    else{
+        todosList = ''
+    }
+  
 
-
+    // const snackType = ''; ////  may be done or failed
     function addNewTodo(){
         setOpenAddModal(true);
     }
 
     function confirmAddNewTodo(){
 
-        const newId = todos.length > 0 ? todos[todos.length - 1].id + 1 : 1;
-        const todoToAdd = {
-            id: newId,
-            title: newTodo.title,
-            des: newTodo.des || '',
-            isCompleted: false
-        };
-
-        setTodos((prevTodos)=>{
-            const updatedTodos = [...prevTodos, todoToAdd];
-
-            return updatedTodos;
-        })
-
+        dispatch({type: 'added', payload: {newTitle: newTodo.title}});
         setOpenAddModal(false);
-        setNewTodo(null);
+        setNewTodo({id:'', title: '', description: ''});
+        showHideToast('تمت الاضافة بنجاح');
 
     }
 
@@ -84,20 +91,10 @@ export default function AllTodos(){
     }
 
     function handelCheck(todoId){
-        const updatedTodos = todos.map((todo)=>{
+    
+        dispatch({type: 'checked', payload: {todoId} });
 
-            if(todo.id == todoId){
-                return {
-                    ...todo,
-                    isCompleted: !todo.isCompleted 
-                };
-            }
-            else{
-                return todo
-            }
-        });
-
-        setTodos(updatedTodos); 
+        showHideToast('تم التعديل بنجاح');
     }
 
     function deleteTodo(id){
@@ -109,12 +106,12 @@ export default function AllTodos(){
 
     function confirmDelete(){
         if(todoToDelete){
-            const updatedTodos = todos.filter((todo) => todo.id !== todoToDelete);
-            setTodos(updatedTodos);
-            
+            dispatch({type: 'deleted', payload:{todoToDelete}})
             setOpenDeleteModal(false);
-            setTodoToDelete(null);
+            showHideToast('تم الحذف بنجاح')
         }
+
+
     }
 
     function cancelDelete(){
@@ -131,23 +128,14 @@ export default function AllTodos(){
 
     function saveEdit(){
 
-        const updatedTodos = todos.map((todo)=>{
-            if(todo.id == todoToEdit.id){
-                const myUpdatedTodo = {id:todo.id, title: todoToEdit.title, des: todoToEdit.des, isCompleted: todoEdit.isCompleted}
-
-                return myUpdatedTodo;
-
-            }
-            else{
-                return todo;
-            }
-        })
-
-        setTodos(updatedTodos);
+        dispatch({type: 'updated', payload:todoToEdit})
 
         setOpenEditModal(false);
 
         setTodoToEdit(null);
+
+        showHideToast('تم التعديل بنجاح')
+
     }
 
     function backFromEdit(){
@@ -163,20 +151,16 @@ export default function AllTodos(){
  
 
     return(
-        <div>
+        <div className="todos-parent">
 
             <button className='main-add-btn' onClick={addNewTodo}>
                 + Add new Todo
             </button>
             <br />
             <Container maxWidth="sm">
-                
                 <ul className='todo-list'>
-
                     {todosList}
                 </ul>
-
-
             </Container>
 
             <DeleteModal
@@ -200,6 +184,7 @@ export default function AllTodos(){
              todoToAdd={newTodo}
              setNewTodo={setNewTodo}
             />
+
         </div>
     )
 }

@@ -5,12 +5,17 @@ import './App.css'
 import { Route, Routes } from 'react-router-dom'
 import TodoHeader from './TodosHeader'
 import AllTodos from './AllTodos'
-import { useContext } from 'react';
+import { useContext, useReducer } from 'react';
 import TodoDetails from './TodoDetails'
 import EditTodo from './EditTodo'
 import { TodosContext } from './Contexts/TodosContext'
 import FinishedTodos from './FinishedTodos'
 import UnfinishedTodos from './UnfinishedTodos'
+import Snackbar from './mui/SnackBar'
+import { ToastContext } from './Contexts/ToastContext'
+import TodosReducer from './Reducers/TodosReducer' 
+import TodosProvider from './Contexts/TodosContext';
+
 
 function App() {
 
@@ -20,27 +25,45 @@ function App() {
     {id:3, title: 'Go to the gym', des:''},
   ];
 
+  const [openSnackBar, setOpenSnackBar] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+
+  function showHideToast(message){
+    setOpenSnackBar(true)
+    setToastMessage(message)
+    setTimeout(()=>{
+      setOpenSnackBar(false)
+    }, 2000)
+  }
+
   const getInitialTodos = () => {
     const storedTodos = localStorage.getItem('Todos');
     // إذا كان هناك تخزين، نقوم بتحليله، وإلا نستخدم البيانات الافتراضية
     return storedTodos ? JSON.parse(storedTodos) : initialData;
   }
   
-  const [todos, setTodos] = useState(getInitialTodos);
+  // const [todos, setTodos] = useState(getInitialTodos);
+  const [todos, dispatch] = useReducer(TodosReducer, []);
 
   useEffect(() => {
-      localStorage.setItem('Todos', JSON.stringify(todos));
-  }, [todos]);
+      dispatch({type: 'loaded', action:{}})
+  }, []);
 
 
   return (
     <>
-
-
-      <TodosContext.Provider value={{todos, setTodos}}>
+    <TodosProvider>
+    <ToastContext.Provider value={{showHideToast}}>
+      <TodosContext.Provider value={{todos, dispatch}}>
         {/* <AllTodos/> */}
 
-              {/* Routes */}
+            
+        <Snackbar 
+            open={openSnackBar} 
+            message={toastMessage}
+        />
+
+        {/* Routes */}
         <Routes>
 
         <Route path='/' element={<TodoHeader/>}/>
@@ -54,8 +77,8 @@ function App() {
 
         </Routes>
       </TodosContext.Provider>
-
-
+    </ToastContext.Provider>
+    </TodosProvider>
 
 
 

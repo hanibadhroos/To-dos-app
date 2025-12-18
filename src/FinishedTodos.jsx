@@ -1,13 +1,15 @@
 import React, { useContext } from "react";
 import { TodosContext } from "./Contexts/TodosContext";
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-
+import TodoTitle from "./TodoTitle";
+import { ToastContext } from "./Contexts/ToastContext";
 
 export default function FinishedTodos(){
  
     
     const {todos, setTodos} = useContext(TodosContext);
 
+    const {showHideToast} = useContext(ToastContext)
     function handelCheck(todoId){
         const updatedTodos = todos.map((todo)=>{
 
@@ -23,6 +25,7 @@ export default function FinishedTodos(){
         });
 
         setTodos(updatedTodos); 
+        showHideToast('تم اضافتها للمهام الغير منجزة بنجاح')
     }
 
     const completedTodos = todos.filter((todo) => {
@@ -32,8 +35,8 @@ export default function FinishedTodos(){
     const finishedTodosList = completedTodos.map((todo)=>{
         if(todo.isCompleted == true){
             return (
-                <li key={todo.id} style={{textDecoration: 'line-through', opacity: 0.7}}>
-                    <b style={{margin:'8px'}}>{todo.title}</b>
+                <li className="finish-todo"  key={todo.id}>
+                    <TodoTitle  title={todo.title}/>
 
                     <CheckCircleOutlineIcon className={todo.isCompleted? 'completed' : 'un-completed'} onClick={()=>{handelCheck(todo.id)}}/>
 

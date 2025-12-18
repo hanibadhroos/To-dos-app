@@ -1,9 +1,9 @@
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.jsx'
+import App from './App.jsx';
 import { BrowserRouter } from 'react-router-dom'
-import { TodosContext } from './Contexts/TodosContext'
+import { TodosContext } from './Contexts/TodosContext.jsx';
 
     
 
